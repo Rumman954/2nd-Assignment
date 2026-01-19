@@ -1,0 +1,19 @@
+
+.inter-font {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+}
+.logo h3{
+    font-size: 45px;
+    font-weight: 900;
+}
+
+.color-orange{
+    
+}
+.container{
+    width: 71%;
+    max-width: 1140px;
+    border: 1px solid red;
+    margin: 0px auto;
+}
