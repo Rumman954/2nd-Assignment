@@ -310,10 +310,7 @@ img {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 18px;
-    padding: 20px 16px;
+    background: #1A0B2E;
 }
 
 .review {
@@ -335,6 +332,115 @@ img {
     color: rgba(255, 255, 255, 0.7);
     font-size: 0.9rem;
     letter-spacing: 0.3px;
+}
+
+/* ===== Features (Why Choose) ===== */
+.features-section {
+    /* from Figma: padding top 200, bottom 120, background #230E3D */
+    padding: 200px 0 120px;
+    background: #230E3D;
+    color: #f9fafb;
+}
+
+.features-title {
+    text-align: center;
+    font-size: 2.2rem;
+    margin: 0 0 40px;
+}
+
+.features-grid {
+    display: grid;
+    /* from Figma: auto-layout frame W 1200, 3 columns of 380 with 30 gaps */
+    max-width: 1200px;
+    margin: 0 auto;
+    grid-template-columns: 380px 380px 380px;
+    column-gap: 30px;
+    row-gap: 30px;
+    /* row1 225 + gap 30 + row2 225 = 480 (tall card height in Figma) */
+    grid-template-rows: 225px 225px 273px;
+    grid-template-areas:
+        "tall rightTop rightTop"
+        "tall rightMid rightMid"
+        "wide wide bottomRight";
+}
+
+.feature-card {
+    /* from Figma: fill #351165, corner radius 40, padding 40 */
+    background: #351165;
+    border-radius: 40px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+}
+
+.feature-card--tall {
+    grid-area: tall;
+    height: 100%;
+}
+
+.feature-card--right-top {
+    grid-area: rightTop;
+}
+
+.feature-card--right-mid {
+    grid-area: rightMid;
+}
+
+.feature-card--bottom-right {
+    grid-area: bottomRight;
+}
+.feature-card--wide {
+    grid-area: wide;
+}
+
+.feature-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px;
+}
+
+.feature-icon img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.feature-card h3 {
+    margin: 0 0 6px;
+    font-size: 1.18rem;
+    font-weight: 800;
+}
+
+.feature-card p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.70);
+    line-height: 1.55;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-template-areas:
+            "tall"
+            "rightTop"
+            "rightMid"
+            "wide"
+            "bottomRight";
+    }
+
+    .feature-card--tall {
+        min-height: auto;
+    }
 }
 @media (max-width: 768px) {
     .hero {
