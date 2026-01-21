@@ -156,6 +156,183 @@
                 </div>
             </div>
         </section>
+
+        <!-- Featured Episodes -->
+        <section class="episodes-section" id="episodes">
+            <div class="container">
+                <h2 class="episodes-title">Featured Episodes</h2>
+
+                <div class="episodes-grid">
+                    <article class="episode-card">
+                        <button class="episode-media" type="button"
+                            data-video="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+                            data-title="The Future of AI in Everyday Life">
+                            <img class="episode-thumb"
+                                src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg"
+                                alt="The Future of AI in Everyday Life thumbnail">
+                            <span class="play-badge" aria-hidden="true"></span>
+                        </button>
+                        <div class="episode-body">
+                            <h3>The Future of AI in Everyday Life</h3>
+                            <p>Exploring how AI is transforming our daily routines and what to expect in the next decade.</p>
+                            <div class="episode-meta">
+                                <span class="dot"></span>
+                                <span>42 min</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="episode-card">
+                        <button class="episode-media" type="button"
+                            data-video="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
+                            data-title="Building Better Habits for Remote Work">
+                            <img class="episode-thumb"
+                                src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/ElephantsDream.jpg"
+                                alt="Building Better Habits for Remote Work thumbnail">
+                            <span class="play-badge" aria-hidden="true"></span>
+                        </button>
+                        <div class="episode-body">
+                            <h3>Building Better Habits for Remote Work</h3>
+                            <p>Practical strategies for staying productive and maintaining work-life balance in a remote environment.</p>
+                            <div class="episode-meta">
+                                <span class="dot"></span>
+                                <span>35 min</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="episode-card">
+                        <button class="episode-media" type="button"
+                            data-video="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"
+                            data-title="Career Growth in Tech: A Roadmap">
+                            <img class="episode-thumb"
+                                src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/Sintel.jpg"
+                                alt="Career Growth in Tech: A Roadmap thumbnail">
+                            <span class="play-badge" aria-hidden="true"></span>
+                        </button>
+                        <div class="episode-body">
+                            <h3>Career Growth in Tech: A Roadmap</h3>
+                            <p>Expert advice on navigating your tech career from junior developer to senior leadership roles.</p>
+                            <div class="episode-meta">
+                                <span class="dot"></span>
+                                <span>51 min</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Meet The Host -->
+        <section class="host-section" id="host">
+            <div class="container">
+                <h2 class="host-title">Meet The Host</h2>
+                <div class="host-card">
+                    <div class="host-avatar">
+                        <img src="assets/host.png" alt="Alex Kumar">
+                    </div>
+                    <div class="host-info">
+                        <h3>Alex Kumar</h3>
+                        <p>
+                            Tech entrepreneur, productivity expert, and lifelong learner. Alex has been in the tech industry for
+                            over 10 years, working with startups and Fortune 500 companies. Through TechWave, Alex shares insights
+                            from industry leaders and practical advice for anyone looking to grow in tech.
+                        </p>
+                        <div class="host-socials">
+                            <a href="#" aria-label="LinkedIn">
+                                <img src="assets/linkedin.png" alt="LinkedIn">
+                            </a>
+                            <a href="#" aria-label="Twitter">
+                                <img src="assets/twitter.png" alt="Twitter">
+                            </a>
+                            <a href="#" aria-label="Instagram">
+                                <img src="assets/instagram.png" alt="Instagram">
+                            </a>
+                            <a href="#" aria-label="YouTube">
+                                <img src="assets/youtube.png" alt="YouTube">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="footer-wave" aria-hidden="true"></div>
+        <div class="container footer-inner">
+            <div class="footer-logo">
+                <span class="footer-brand">Tech<span class="linear">Wave</span></span>
+            </div>
+
+            <div class="footer-links">
+                <a href="#" class="footer-link">
+                    <img src="assets/spotify.png" alt="Spotify">
+                    <span>Spotify</span>
+                </a>
+                <a href="#" class="footer-link">
+                    <img src="assets/apple-podcast.png" alt="Apple Podcasts">
+                    <span>Apple Podcasts</span>
+                </a>
+                <a href="#" class="footer-link">
+                    <img src="assets/youtube.png" alt="YouTube">
+                    <span>YouTube</span>
+                </a>
+                <a href="#" class="footer-link">
+                    <img src="assets/twitter.png" alt="Twitter">
+                    <span>Twitter</span>
+                </a>
+            </div>
+
+            <p class="footer-copy">© 2026 TechWave Podcast. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Video Modal -->
+    <div class="video-modal" id="videoModal" aria-hidden="true">
+        <div class="video-modal-backdrop" data-close="true"></div>
+        <div class="video-modal-panel" role="dialog" aria-modal="true" aria-label="Episode video player">
+            <button class="video-modal-close" type="button" aria-label="Close video" data-close="true">✕</button>
+            <video class="video-modal-player" controls preload="metadata"></video>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const modal = document.getElementById('videoModal');
+            const player = modal.querySelector('.video-modal-player');
+
+            function openModal(src) {
+                player.src = src;
+                modal.classList.add('is-open');
+                modal.setAttribute('aria-hidden', 'false');
+                player.play().catch(() => { });
+            }
+
+            function closeModal() {
+                modal.classList.remove('is-open');
+                modal.setAttribute('aria-hidden', 'true');
+                player.pause();
+                player.removeAttribute('src');
+                player.load();
+            }
+
+            document.addEventListener('click', (e) => {
+                const mediaBtn = e.target.closest('.episode-media');
+                if (mediaBtn) {
+                    openModal(mediaBtn.getAttribute('data-video'));
+                    return;
+                }
+
+                const shouldClose = e.target.closest('[data-close="true"]');
+                if (shouldClose) closeModal();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeModal();
+            });
+        });
+    </script>
 </body>
 </html>
