@@ -7,21 +7,90 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles/style.css">
+<link rel="stylesheet" href="styles/style.css">
 </head>
 <body class="inter-font">
-    <header>
-                <nav class="container">
+    <header class="header">
+        <nav class="nav container">
             <div class="logo">
-                <h3>tech<span class="color-orange">Wave</span></h3>
+                <h2>Tech<span class="linear">Wave</span></h2>
             </div>
-            <ul class="menu">
-                <li> <a href="">About</a></li>
-                <li> <a href="">Episodes</a></li>
-                <li> <a href="">Host</a></li>
-                <li><button class="btn">Subscribe</button></li>
+            <ul class="nav-menu">
+                <li><a href="#about">About</a></li>
+                <li><a href="#episodes">Episodes</a></li>
+                <li><a href="#host">Host</a></li>
+                <li>
+                    <div class="btn">
+                    <button class="subscribe">
+                        Subscribe
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    </div>
+
+                </li>
             </ul>
         </nav>
     </header>
+
+    <main>
+        <!-- Hero section -->
+        <section class="hero">
+            <div class="hero-bg-wave"></div>
+            <div class="hero-inner container">
+                <div class="hero-icon-wrapper">
+                    <div class="hero-circle">
+                        <img src="assets/microphone.png" alt="" class="hero-mic">
+                    </div> 
+                    <span class="hero-badge">NEW</span>
+                </div>
+                <h1 class="hero-title">TechWave</h1>
+                <p class="hero-subtitle">
+                    Your daily dose of tech insights, productivity hacks, and personal growth
+                </p>
+                <div class="hero-buttons">
+                    <button class="hero-btn hero-btn-primary">
+                        <span class="hero-btn-icon">
+                            <img src="assets/spotify.png" alt="Spotify">
+                        </span>
+                        Listen On Spotify
+                    </button>
+                    <button class="hero-btn hero-btn-outline">
+                        <span class="hero-btn-icon-outline">✉</span>
+                        Subscribe
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section" id="about">
+            <div class="container about">
+                <h2>About The Podcast</h2>
+                <p>TechWave is your go-to podcast for staying ahead in the fast-paced world of technology.</p>
+                <p>We break down complex topics into digestible insights, explore productivity strategies that actually work, and share stories of personal growth from industry leaders.</p>
+                <p>Join thousands of young professionals and tech enthusiasts who start their day with TechWave.</p>
+            </div>
+            <div class="container review-layout">
+                <div class="review">
+                    <h3>150K+</h3>
+                    <p>Monthly Listeners</p>
+                </div>
+                <div class="review">
+                    <h3>200+</h3>
+                    <p>Episodes Published</p>
+                </div>
+                <div class="review">
+                    <h3>4.9★</h3>
+                    <p>Average Rating</p>
+                </div>
+                <div class="review">
+                    <h3>50+</h3>
+                    <p>Industry Experts</p>
+                </div>
+            </div>
+        </section>
+    </main>
 </body>
 </html>
