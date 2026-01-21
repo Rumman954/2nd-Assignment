@@ -129,6 +129,28 @@ img {
     color: rgba(245, 189, 189, 0.7);
 }
 
+.nav-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    background: rgba(255, 255, 255, 0.04);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-direction: column;
+}
+
+.nav-toggle-bar {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 999px;
+}
+
 .btn {
     padding: 0;
 }
@@ -336,7 +358,6 @@ img {
 
 /* ===== Features (Why Choose) ===== */
 .features-section {
-    /* from Figma: padding top 200, bottom 120, background #230E3D */
     padding: 200px 0 120px;
     background: #230E3D;
     color: #f9fafb;
@@ -350,13 +371,11 @@ img {
 
 .features-grid {
     display: grid;
-    /* from Figma: auto-layout frame W 1200, 3 columns of 380 with 30 gaps */
     max-width: 1200px;
     margin: 0 auto;
     grid-template-columns: 380px 380px 380px;
     column-gap: 30px;
     row-gap: 30px;
-    /* row1 225 + gap 30 + row2 225 = 480 (tall card height in Figma) */
     grid-template-rows: 225px 225px 273px;
     grid-template-areas:
         "tall rightTop rightTop"
@@ -365,7 +384,6 @@ img {
 }
 
 .feature-card {
-    /* from Figma: fill #351165, corner radius 40, padding 40 */
     background: #351165;
     border-radius: 40px;
     padding: 40px;
@@ -426,7 +444,7 @@ img {
     font-size: 0.9rem;
 }
 
-@media (max-width: 900px) {
+@media screen and (max-width: 900px) {
     .features-grid {
         grid-template-columns: 1fr;
         grid-template-rows: auto;
@@ -442,7 +460,7 @@ img {
         min-height: auto;
     }
 }
-@media (max-width: 768px) {
+@media screen and (max-width: 768px) {
     .hero {
         padding: 80px 0 100px;
     }
@@ -698,7 +716,7 @@ img {
     background: #020009;
 }
 
-@media (max-width: 900px) {
+@media screen and (max-width: 900px) {
     .episodes-grid {
         grid-template-columns: 1fr;
         max-width: 380px;
@@ -784,4 +802,236 @@ img {
     margin: 0;
     color: rgba(255, 255, 255, 0.65);
     font-size: 0.82rem;
+}
+
+/* ===== Responsive Breakpoints ===== */
+
+/* Medium: up to 992px */
+@media screen and (max-width: 992px) {
+    .container {
+        width: 92%;
+        padding: 0 12px;
+    }
+
+    .hero {
+        padding: 90px 0 110px;
+    }
+
+    .hero-title {
+        font-size: 2.6rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .hero-circle {
+        width: 220px;
+        height: 220px;
+    }
+
+    .hero-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas:
+            "tall tall"
+            "rightTop rightMid"
+            "wide bottomRight";
+        grid-template-rows: auto;
+        max-width: 760px;
+    }
+
+    .episodes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 760px;
+    }
+
+    .host-card {
+        max-width: 700px;
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+        gap: 18px;
+    }
+
+    .host-socials {
+        justify-content: center;
+    }
+}
+
+/* Small: up to 576px */
+@media screen and (max-width: 576px) {
+    .container {
+        width: 94%;
+        padding: 0 10px;
+    }
+
+    .header {
+        position: sticky;
+        top: 0;
+        z-index: 999;
+        background: #1A0B2E;
+    }
+
+    .nav {
+        padding: 0.8rem 0 0.4rem;
+    }
+
+    .nav-menu {
+        display: none;
+    }
+
+    .nav-toggle {
+        display: inline-flex;
+    }
+
+    /* dropdown menu */
+    .nav.nav-open .nav-menu {
+        display: grid;
+        position: absolute;
+        top: 64px;
+        right: 14px;
+        width: min(260px, 86vw);
+        background: #230E3D;
+        border: 1px solid rgba(255, 255, 255, 0.10);
+        border-radius: 18px;
+        padding: 14px;
+        gap: 10px;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+    }
+
+    .nav-menu li {
+        width: 100%;
+    }
+
+    .nav-menu a {
+        display: block;
+        padding: 10px 10px;
+        border-radius: 12px;
+        font-size: 0.95rem;
+    }
+
+    .nav-menu a:hover {
+        background: rgba(255, 255, 255, 0.05);
+        color: #ffffff;
+    }
+
+    .btn {
+        padding: 0;
+    }
+
+    .subscribe {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .subscribe {
+        padding: 0.55rem 1.1rem;
+        font-size: 0.85rem;
+    }
+
+    .hero {
+        padding: 70px 0 90px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 1.4rem;
+    }
+
+    .hero-visual {
+        order: -1;
+    }
+
+    .hero-title {
+        font-size: 2.1rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .about-section {
+        padding: 80px 0 60px;
+    }
+
+    .features-section {
+        padding: 120px 0 90px;
+    }
+
+    .features-title {
+        font-size: 1.8rem;
+        margin-bottom: 26px;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "tall"
+            "rightTop"
+            "rightMid"
+            "wide"
+            "bottomRight";
+        row-gap: 18px;
+        max-width: 420px;
+    }
+
+    .feature-card {
+        padding: 28px;
+        border-radius: 24px;
+    }
+
+    .episodes-section {
+        padding: 120px 0 90px;
+    }
+
+    .episodes-title {
+        font-size: 1.9rem;
+        margin-bottom: 26px;
+    }
+
+    .episodes-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+    }
+
+    .episode-thumb {
+        height: 170px;
+    }
+
+    .host-section {
+        padding: 80px 0 100px;
+    }
+
+    .host-card {
+        max-width: 420px;
+        padding: 28px;
+        border-radius: 28px;
+    }
+
+    .footer-section {
+        padding: 70px 0 60px;
+    }
+
+    .footer-brand {
+        font-size: 2.4rem;
+    }
+
+    .footer-links {
+        gap: 14px;
+        font-size: 0.9rem;
+    }
 }

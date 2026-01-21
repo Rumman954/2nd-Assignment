@@ -15,6 +15,13 @@
             <div class="logo">
                 <h2>Tech<span class="linear">Wave</span></h2>
             </div>
+
+            <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+
             <ul class="nav-menu">
                 <li><a href="#about">About</a></li>
                 <li><a href="#episodes">Episodes</a></li>
@@ -299,7 +306,28 @@
     </div>
 
     <script>
-        (function () {
+        document.addEventListener('DOMContentLoaded', () => {
+            // mobile nav toggle
+            const nav = document.querySelector('.nav');
+            const toggle = document.querySelector('.nav-toggle');
+            const menu = document.querySelector('.nav-menu');
+
+            function closeMenu() {
+                nav?.classList.remove('nav-open');
+                toggle?.setAttribute('aria-expanded', 'false');
+            }
+
+            toggle?.addEventListener('click', () => {
+                const isOpen = nav.classList.toggle('nav-open');
+                toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+
+            // close on link click (mobile)
+            menu?.addEventListener('click', (e) => {
+                const a = e.target.closest('a');
+                if (a) closeMenu();
+            });
+
             const modal = document.getElementById('videoModal');
             const player = modal.querySelector('.video-modal-player');
 
